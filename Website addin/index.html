@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Addin's Pixel World — Lalu Muhammad Naufal Farid Addin</title>
+  <meta name="description" content="Website profil interaktif bergaya desa pixel-art 16-bit milik Lalu Muhammad Naufal Farid Addin — Mahasiswa Universitas Muhammadiyah Yogyakarta & Pembelajar Networking." />
+  <meta property="og:title" content="Addin's Pixel World — Interactive Pixel Portfolio" />
+  <meta property="og:description" content="Jalan-jalan di desa pixel-art 16-bit, duduk di dekat api unggun, dan ngobrol dengan 6 NPC untuk mengenal Lalu Muhammad Naufal Farid Addin!" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/village_map.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Addin's Pixel World — Interactive Pixel Portfolio" />
+  <meta name="twitter:description" content="Desa pixel-art 16-bit interaktif milik Lalu Muhammad Naufal Farid Addin (UMY • Networking)." />
+  <meta name="twitter:image" content="assets/village_map.png" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%236b3b1c'/%3E%3Crect x='1' y='1' width='14' height='14' fill='%23faedcd'/%3E%3Crect x='7' y='2' width='2' height='2' fill='%23ef4444'/%3E%3Crect x='5' y='4' width='6' height='3' fill='%23f97316'/%3E%3Crect x='4' y='7' width='8' height='4' fill='%23f97316'/%3E%3Crect x='6' y='5' width='4' height='5' fill='%23fde047'/%3E%3Crect x='7' y='8' width='2' height='2' fill='%23ffffff'/%3E%3Crect x='3' y='11' width='10' height='2' fill='%237c4a25'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261130" />
+</head>
+<body>
+  <!-- Kanvas Dunia Pixel-Art 2D (Buffer 480x288 Nearest-Neighbor) -->
+  <canvas id="world-canvas" aria-label="Peta interaktif pixel-art profil pribadi"></canvas>
+
+  <!-- HUD OVERLAY 100% PIXEL-ART -->
+  <div id="hud-layer">
+    <!-- Sidebar Kiri (Ikon 16x16 Pixel-Art Asli + 9-Slice Frame) -->
+    <nav class="hud-sidebar" aria-label="Navigasi cepat NPC">
+      <button class="side-btn side-yellow" data-npc="about" title="Tentang Saya (Addin)">
+        <svg class="px-ico" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="7" y="1" width="2" height="2" fill="#ef4444"/>
+          <rect x="5" y="3" width="6" height="3" fill="#f97316"/>
+          <rect x="4" y="6" width="8" height="4" fill="#f97316"/>
+          <rect x="6" y="4" width="4" height="5" fill="#fde047"/>
+          <rect x="7" y="7" width="2" height="2" fill="#ffffff"/>
+          <rect x="2" y="10" width="12" height="2" fill="#7c4a25"/>
+          <rect x="3" y="12" width="10" height="2" fill="#4f2e15"/>
+          <rect x="1" y="11" width="2" height="2" fill="#181425"/>
+          <rect x="13" y="11" width="2" height="2" fill="#181425"/>
+        </svg>
+        <span class="side-label">PROFIL</span>
+        <span class="visited-dot" id="dot-about"></span>
+      </button>
+
+      <button class="side-btn side-orange" data-npc="skills" title="Skill & Networking (Mechanic)">
+        <svg class="px-ico" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="5" y="1" width="6" height="1" fill="#fef08a"/>
+          <rect x="4" y="2" width="1" height="1" fill="#fef08a"/>
+          <rect x="11" y="2" width="1" height="1" fill="#fef08a"/>
+          <rect x="6" y="3" width="4" height="1" fill="#67e8f9"/>
+          <rect x="7" y="5" width="2" height="4" fill="#181425"/>
+          <rect x="3" y="6" width="2" height="3" fill="#181425"/>
+          <rect x="11" y="6" width="2" height="3" fill="#181425"/>
+          <rect x="1" y="9" width="14" height="5" fill="#181425"/>
+          <rect x="2" y="10" width="12" height="3" fill="#334155"/>
+          <rect x="3" y="11" width="2" height="1" fill="#4ade80"/>
+          <rect x="6" y="11" width="2" height="1" fill="#38bdf8"/>
+          <rect x="9" y="11" width="2" height="1" fill="#facc15"/>
+          <rect x="12" y="11" width="1" height="1" fill="#ef4444"/>
+        </svg>
+        <span class="side-label">SKILLS</span>
+        <span class="visited-dot" id="dot-skills"></span>
+      </button>
+
+      <button class="side-btn side-red" data-npc="projects" title="Proyek & Lab (Instructor)">
+        <svg class="px-ico" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="3" y="2" width="10" height="2" fill="#181425"/>
+          <rect x="2" y="3" width="2" height="4" fill="#181425"/>
+          <rect x="12" y="3" width="2" height="4" fill="#181425"/>
+          <rect x="4" y="3" width="8" height="5" fill="#facc15"/>
+          <rect x="5" y="4" width="2" height="3" fill="#fef08a"/>
+          <rect x="5" y="8" width="6" height="2" fill="#d97706"/>
+          <rect x="7" y="10" width="2" height="2" fill="#facc15"/>
+          <rect x="4" y="12" width="8" height="2" fill="#181425"/>
+          <rect x="5" y="12" width="6" height="1" fill="#b45309"/>
+        </svg>
+        <span class="side-label">PROYEK</span>
+        <span class="visited-dot" id="dot-projects"></span>
+      </button>
+
+      <button class="side-btn side-blue" data-npc="journey" title="Kuliah & Perjalanan (Archivist)">
+        <svg class="px-ico" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="3" y="2" width="10" height="12" fill="#181425"/>
+          <rect x="2" y="2" width="12" height="3" fill="#d97706"/>
+          <rect x="2" y="11" width="12" height="3" fill="#d97706"/>
+          <rect x="4" y="4" width="8" height="8" fill="#fef3c7"/>
+          <rect x="5" y="6" width="6" height="1" fill="#78350f"/>
+          <rect x="5" y="8" width="5" height="1" fill="#78350f"/>
+          <rect x="5" y="10" width="4" height="1" fill="#78350f"/>
+          <rect x="10" y="9" width="2" height="3" fill="#dc2626"/>
+        </svg>
+        <span class="side-label">KULIAH</span>
+        <span class="visited-dot" id="dot-journey"></span>
+      </button>
+
+      <button class="side-btn side-green" data-npc="hobbies" title="Hobi & Fun Facts (Pet Keeper)">
+        <svg class="px-ico" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="3" y="3" width="3" height="3" fill="#181425"/>
+          <rect x="4" y="4" width="1" height="1" fill="#ffffff"/>
+          <rect x="7" y="2" width="3" height="3" fill="#181425"/>
+          <rect x="8" y="3" width="1" height="1" fill="#ffffff"/>
+          <rect x="11" y="4" width="3" height="3" fill="#181425"/>
+          <rect x="12" y="5" width="1" height="1" fill="#ffffff"/>
+          <rect x="4" y="7" width="8" height="6" fill="#181425"/>
+          <rect x="5" y="8" width="6" height="4" fill="#ffffff"/>
+          <rect x="6" y="9" width="4" height="2" fill="#fde68a"/>
+        </svg>
+        <span class="side-label">HOBI</span>
+        <span class="visited-dot" id="dot-hobbies"></span>
+      </button>
+
+      <button class="side-btn side-purple" data-npc="contact" title="Kontak, LinkedIn & GitHub (Crate Keeper)">
+        <svg class="px-ico" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="1" y="4" width="14" height="10" fill="#181425"/>
+          <rect x="2" y="5" width="12" height="3" fill="#b45309"/>
+          <rect x="2" y="8" width="12" height="5" fill="#92400e"/>
+          <rect x="2" y="7" width="12" height="2" fill="#facc15"/>
+          <rect x="7" y="7" width="2" height="3" fill="#fef08a"/>
+          <rect x="3" y="5" width="10" height="1" fill="#f59e0b"/>
+        </svg>
+        <span class="side-label">KONTAK</span>
+        <span class="visited-dot" id="dot-contact"></span>
+      </button>
+    </nav>
+
+    <!-- Panel Kanan: Progress Quest & Tombol Suara -->
+    <div class="hud-right-stack">
+      <button class="quest-badge" id="btn-quest-map" title="Lihat progres NPC & Teleport">
+        <svg class="px-ico-sm" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="2" y="2" width="12" height="12" fill="#181425"/>
+          <rect x="3" y="3" width="10" height="3" fill="#dc2626"/>
+          <rect x="3" y="6" width="10" height="7" fill="#f8fafc"/>
+          <rect x="5" y="8" width="2" height="2" fill="#22c55e"/>
+          <rect x="8" y="8" width="4" height="1" fill="#475569"/>
+          <rect x="8" y="10" width="3" height="1" fill="#475569"/>
+        </svg>
+        <span class="quest-count" id="quest-count">0/6</span>
+      </button>
+      <button class="sound-btn" id="btn-time-mode" title="Ganti Waktu: Siang / Sore / Malam" aria-label="Ganti waktu siang sore malam">
+        <span id="time-mode-icon" class="sound-svg-wrap">
+          <svg class="px-ico-sm" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="6" y="4" width="4" height="8" fill="#facc15"/>
+            <rect x="4" y="6" width="8" height="4" fill="#facc15"/>
+            <rect x="5" y="5" width="6" height="6" fill="#fef08a"/>
+            <rect x="7" y="1" width="2" height="2" fill="#facc15"/>
+            <rect x="7" y="13" width="2" height="2" fill="#facc15"/>
+            <rect x="1" y="7" width="2" height="2" fill="#facc15"/>
+            <rect x="13" y="7" width="2" height="2" fill="#facc15"/>
+          </svg>
+        </span>
+      </button>
+
+      <button class="sound-btn" id="btn-sound" title="Efek Suara 8-bit On/Off" aria-label="Toggle efek suara">
+        <span id="sound-icon" class="sound-svg-wrap">
+          <svg class="px-ico-sm" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="2" y="6" width="3" height="4" fill="#f8fafc"/>
+            <rect x="5" y="4" width="2" height="8" fill="#cbd5e1"/>
+            <rect x="7" y="3" width="2" height="10" fill="#f8fafc"/>
+            <rect x="11" y="5" width="1" height="6" fill="#4ade80"/>
+            <rect x="13" y="3" width="1" height="10" fill="#4ade80"/>
+          </svg>
+        </span>
+      </button>
+
+      <!-- Tombol & Mini Jukebox Musik YouTube -->
+      <div class="music-hud-wrap">
+        <button class="music-btn" id="btn-music-menu" title="Pemutar Musik Latar (YouTube)" aria-label="Buka pemutar musik">
+          <svg class="px-ico-sm" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="6" y="2" width="7" height="2" fill="#fff4c2"/>
+            <rect x="6" y="4" width="2" height="7" fill="#fff4c2"/>
+            <rect x="11" y="4" width="2" height="6" fill="#fff4c2"/>
+            <rect x="3" y="10" width="4" height="3" fill="#facc15"/>
+            <rect x="9" y="9" width="4" height="3" fill="#facc15"/>
+          </svg>
+          <span class="music-status-dot" id="music-status-dot"></span>
+        </button>
+
+        <div class="music-panel hidden" id="music-panel" role="region" aria-label="Pemutar Musik Latar">
+          <div class="music-panel-head">
+            <span class="music-panel-title">JUKEBOX DESA</span>
+            <button class="music-panel-close" id="btn-close-music" aria-label="Tutup jukebox">X</button>
+          </div>
+          <div class="music-now-playing">
+            <div class="music-now-label" id="music-now-state">DIAM (OFF)</div>
+            <div class="music-now-title" id="music-now-title">-</div>
+            <div class="music-now-artist" id="music-now-artist">-</div>
+          </div>
+          <div class="music-controls">
+            <button class="music-ctrl-btn" id="btn-music-prev" title="Lagu Sebelumnya">⏮</button>
+            <button class="music-ctrl-btn primary" id="btn-music-toggle" title="Putar / Jeda">▶ PUTAR</button>
+            <button class="music-ctrl-btn" id="btn-music-next" title="Lagu Berikutnya">⏭</button>
+          </div>
+          <div class="music-vol-row">
+            <label for="music-volume-slider">VOL</label>
+            <input type="range" id="music-volume-slider" min="0" max="100" value="55" />
+            <span id="music-volume-val">55%</span>
+          </div>
+          <div class="music-playlist" id="music-playlist"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Petunjuk Kontrol Singkat -->
+    <div class="hud-hint" id="hud-hint">
+      <span class="hint-dot"></span>
+      <span class="hint-text"><strong>WASD/KLIK</strong> JALAN &bull; <strong>KLIK NPC/[E]</strong> NGOBROL</span>
+      <button class="hint-close" id="btn-close-hint" title="Sembunyikan petunjuk" aria-label="Tutup petunjuk">X</button>
+    </div>
+
+    <!-- Tombol Interaksi Cepat Muncul Saat Dekat NPC -->
+    <button class="nearby-talk-btn hidden" id="btn-nearby-talk">
+      <svg class="px-ico-xs" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+        <rect x="2" y="2" width="12" height="9" fill="#181425"/>
+        <rect x="3" y="3" width="10" height="7" fill="#ffffff"/>
+        <rect x="5" y="5" width="6" height="1" fill="#181425"/>
+        <rect x="5" y="7" width="4" height="1" fill="#181425"/>
+        <rect x="5" y="11" width="3" height="3" fill="#181425"/>
+      </svg>
+      <span>NGOBROL: <span id="nearby-npc-name">NPC</span></span>
+      <kbd>E</kbd>
+    </button>
+
+    <!-- Bar Aksi Bawah -->
+    <div class="hud-bottom">
+      <div class="hud-stat-pill" id="hud-stat-pill" title="Status profil">
+        <svg class="px-ico-sm" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="2" y="11" width="2" height="3" fill="#4ade80"/>
+          <rect x="5" y="8" width="2" height="6" fill="#4ade80"/>
+          <rect x="8" y="5" width="2" height="9" fill="#4ade80"/>
+          <rect x="11" y="2" width="3" height="12" fill="#facc15"/>
+        </svg>
+        <span class="stat-val" id="hud-coin-val">PING 1MS</span>
+        <span class="stat-plus" id="hud-level-val">MHS</span>
+      </div>
+
+      <div class="hud-center-actions">
+        <button class="action-btn btn-blue" id="btn-open-map">
+          <svg class="px-ico-xs" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="1" y="3" width="14" height="10" fill="#181425"/>
+            <rect x="2" y="4" width="4" height="8" fill="#86efac"/>
+            <rect x="6" y="4" width="4" height="8" fill="#fde68a"/>
+            <rect x="10" y="4" width="4" height="8" fill="#93c5fd"/>
+            <rect x="7" y="6" width="2" height="2" fill="#ef4444"/>
+          </svg>
+          <span>PETA NPC</span>
+        </button>
+
+        <button class="action-btn btn-green" id="btn-open-cv">
+          <svg class="px-ico-xs" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="4" y="2" width="2" height="12" fill="#ffffff"/>
+            <rect x="6" y="3" width="2" height="10" fill="#ffffff"/>
+            <rect x="8" y="4" width="2" height="8" fill="#ffffff"/>
+            <rect x="10" y="5" width="2" height="6" fill="#ffffff"/>
+            <rect x="12" y="7" width="2" height="2" fill="#ffffff"/>
+          </svg>
+          <span>RINGKASAN CV</span>
+        </button>
+
+        <button class="action-btn btn-orange" id="btn-open-avatar">
+          <svg class="px-ico-xs" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="5" y="2" width="6" height="4" fill="#fef08a"/>
+            <rect x="2" y="5" width="12" height="4" fill="#ffffff"/>
+            <rect x="4" y="6" width="8" height="8" fill="#ffffff"/>
+            <rect x="6" y="6" width="4" height="3" fill="#ef4444"/>
+          </svg>
+          <span>KARAKTER</span>
+        </button>
+      </div>
+
+      <div class="emote-wrapper">
+        <div class="emote-tray hidden" id="emote-tray" role="menu" aria-label="Pilih emote pixel">
+          <button class="emote-pick" data-emote="❤️" title="Cinta">
+            <svg class="px-ico-sm" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="3" y="3" width="4" height="3" fill="#ef4444"/><rect x="9" y="3" width="4" height="3" fill="#ef4444"/><rect x="2" y="5" width="12" height="4" fill="#ef4444"/><rect x="4" y="9" width="8" height="2" fill="#ef4444"/><rect x="6" y="11" width="4" height="2" fill="#ef4444"/><rect x="7" y="13" width="2" height="1" fill="#ef4444"/><rect x="4" y="4" width="2" height="2" fill="#fca5a5"/></svg>
+          </button>
+          <button class="emote-pick" data-emote="👋" title="Halo">
+            <svg class="px-ico-sm" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="5" y="3" width="2" height="5" fill="#fbbf24"/><rect x="8" y="2" width="2" height="6" fill="#fbbf24"/><rect x="11" y="4" width="2" height="5" fill="#fbbf24"/><rect x="3" y="7" width="10" height="6" fill="#fbbf24"/><rect x="5" y="13" width="6" height="2" fill="#d97706"/></svg>
+          </button>
+          <button class="emote-pick" data-emote="⭐" title="Keren">
+            <svg class="px-ico-sm" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="7" y="1" width="2" height="12" fill="#facc15"/><rect x="2" y="6" width="12" height="3" fill="#facc15"/><rect x="4" y="4" width="8" height="7" fill="#facc15"/><rect x="3" y="11" width="4" height="3" fill="#eab308"/><rect x="9" y="11" width="4" height="3" fill="#eab308"/><rect x="6" y="5" width="2" height="2" fill="#fef08a"/></svg>
+          </button>
+          <button class="emote-pick" data-emote="🔥" title="Semangat">
+            <svg class="px-ico-sm" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="7" y="1" width="2" height="3" fill="#ef4444"/><rect x="5" y="4" width="6" height="4" fill="#f97316"/><rect x="4" y="7" width="8" height="6" fill="#f97316"/><rect x="6" y="7" width="4" height="5" fill="#facc15"/><rect x="7" y="9" width="2" height="3" fill="#ffffff"/></svg>
+          </button>
+          <button class="emote-pick" data-emote="😄" title="Senyum">
+            <svg class="px-ico-sm" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="3" y="2" width="10" height="12" fill="#facc15"/><rect x="2" y="3" width="12" height="10" fill="#facc15"/><rect x="5" y="5" width="2" height="2" fill="#181425"/><rect x="9" y="5" width="2" height="2" fill="#181425"/><rect x="5" y="9" width="6" height="2" fill="#181425"/><rect x="6" y="11" width="4" height="1" fill="#181425"/></svg>
+          </button>
+          <button class="emote-pick" data-emote="🎉" title="Rayakan">
+            <svg class="px-ico-sm" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="4" y="8" width="6" height="6" fill="#3b82f6"/><rect x="3" y="12" width="3" height="2" fill="#1d4ed8"/><rect x="3" y="3" width="3" height="3" fill="#ef4444"/><rect x="8" y="2" width="3" height="3" fill="#facc15"/><rect x="11" y="6" width="3" height="3" fill="#22c55e"/></svg>
+          </button>
+        </div>
+        <button class="emote-btn" id="btn-emotes" title="Kirim Emote">
+          <svg class="px-ico" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="3" y="2" width="10" height="12" fill="#181425"/>
+            <rect x="2" y="3" width="12" height="10" fill="#181425"/>
+            <rect x="3" y="3" width="10" height="10" fill="#facc15"/>
+            <rect x="5" y="5" width="2" height="2" fill="#181425"/>
+            <rect x="9" y="5" width="2" height="2" fill="#181425"/>
+            <rect x="5" y="9" width="1" height="1" fill="#181425"/>
+            <rect x="6" y="10" width="4" height="1" fill="#181425"/>
+            <rect x="10" y="9" width="1" height="1" fill="#181425"/>
+          </svg>
+          <span class="emote-btn-label">EMOTES</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- D-Pad Layar Sentuh -->
+    <div class="mobile-dpad" aria-label="Kontrol arah layar sentuh">
+      <button class="dpad-btn dpad-up" data-dir="up" aria-label="Atas">▲</button>
+      <div class="dpad-mid">
+        <button class="dpad-btn dpad-left" data-dir="left" aria-label="Kiri">◀</button>
+        <button class="dpad-btn dpad-right" data-dir="right" aria-label="Kanan">▶</button>
+      </div>
+      <button class="dpad-btn dpad-down" data-dir="down" aria-label="Bawah">▼</button>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFIKASI PIXEL -->
+  <div class="pixel-toast hidden" id="pixel-toast" role="status" aria-live="polite"></div>
+
+  <!-- MODAL INTERAKSI NPC & DIALOG (9-SLICE PIXEL RPG FRAME) -->
+  <div class="modal-backdrop hidden" id="npc-modal" role="dialog" aria-modal="true" aria-labelledby="modal-npc-name">
+    <div class="pixel-modal">
+      <header class="modal-header">
+        <div class="modal-speaker">
+          <div class="portrait-frame">
+            <canvas id="npc-portrait-canvas" width="76" height="76"></canvas>
+          </div>
+          <div class="speaker-meta">
+            <div class="speaker-badges">
+              <span class="station-pill" id="modal-station-label">HUB</span>
+              <span class="visited-pill">OK DIKUNJUNGI</span>
+            </div>
+            <h2 id="modal-npc-name">NAMA NPC</h2>
+            <p id="modal-npc-subtitle">PERAN NPC</p>
+          </div>
+        </div>
+        <button class="modal-close" id="btn-close-npc-modal" aria-label="Tutup dialog">X</button>
+      </header>
+
+      <div class="dialogue-box">
+        <p class="dialogue-text" id="dialogue-text"></p>
+        <button class="dialogue-next-btn" id="btn-next-dialogue">LANJUT ▶</button>
+      </div>
+
+      <div class="modal-body" id="npc-modal-body"></div>
+
+      <footer class="modal-footer">
+        <button class="nav-npc-btn" id="btn-prev-npc">◀ SEBELUMNYA</button>
+        <span class="footer-tip">TEKAN <kbd>ESC</kbd> UNTUK KELUAR</span>
+        <button class="nav-npc-btn" id="btn-next-npc">BERIKUTNYA ▶</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- MODAL SELAMAT DATANG & ISI NAMA PENGUNJUNG -->
+  <div class="modal-backdrop" id="welcome-modal" role="dialog" aria-modal="true" aria-labelledby="welcome-modal-title">
+    <div class="pixel-modal welcome-modal-box">
+      <header class="modal-header compact-header">
+        <h2 id="welcome-modal-title">SELAMAT DATANG DI ADDIN'S HUB</h2>
+      </header>
+      <div class="modal-body">
+        <div class="welcome-intro">
+          <div class="portrait-frame">
+            <canvas id="welcome-host-canvas" width="76" height="76"></canvas>
+          </div>
+          <div>
+            <p class="welcome-greet">Halo penjelajah! Sebelum jalan-jalan di desa pixel milik <strong>Addin</strong>, kenalan dulu yuk — siapa namamu?</p>
+          </div>
+        </div>
+
+        <form class="welcome-form" id="welcome-form" novalidate>
+          <label class="welcome-label" for="visitor-name-input">NAMA KAMU (TAMPIL DI ATAS KARAKTER):</label>
+          <input
+            type="text"
+            id="visitor-name-input"
+            class="welcome-input"
+            maxlength="14"
+            placeholder="Ketik namamu di sini..."
+            autocomplete="off"
+            required
+          />
+          <p class="welcome-error hidden" id="welcome-error">Isi namamu dulu ya sebelum masuk ke desa!</p>
+
+          <div class="welcome-label" style="margin-top:6px">PILIH KARAKTERMU:</div>
+          <div class="welcome-avatar-row" id="welcome-avatar-row">
+            <button type="button" class="welcome-av-btn active" data-welcome-avatar="player_twin" title="Twin-Tail Gold">
+              <canvas width="52" height="52" data-preset="player_twin"></canvas>
+            </button>
+            <button type="button" class="welcome-av-btn" data-welcome-avatar="player_pink" title="Pastel Beanie">
+              <canvas width="52" height="52" data-preset="player_pink"></canvas>
+            </button>
+            <button type="button" class="welcome-av-btn" data-welcome-avatar="player_hero" title="Red Bandana">
+              <canvas width="52" height="52" data-preset="player_hero"></canvas>
+            </button>
+            <button type="button" class="welcome-av-btn" data-welcome-avatar="player_cap" title="Explorer Cap">
+              <canvas width="52" height="52" data-preset="player_cap"></canvas>
+            </button>
+          </div>
+
+          <div class="welcome-label" style="margin-top:4px">MUSIK LATAR (BGM):</div>
+          <div class="welcome-music-box">
+            <div class="welcome-music-toggle" role="radiogroup" aria-label="Pilihan musik latar">
+              <button type="button" class="welcome-music-opt active" id="opt-music-on" data-music-choice="on">♪ DENGAN MUSIK</button>
+              <button type="button" class="welcome-music-opt" id="opt-music-off" data-music-choice="off">X TANPA MUSIK</button>
+            </div>
+            <div class="welcome-track-wrap" id="welcome-track-wrap">
+              <select id="welcome-track-select" class="welcome-track-select" aria-label="Pilih lagu awal"></select>
+            </div>
+          </div>
+
+          <button type="submit" class="welcome-submit-btn" id="btn-enter-village">MASUK KE DESA ▶</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL UTILITY -->
+  <div class="modal-backdrop hidden" id="utility-modal" role="dialog" aria-modal="true" aria-labelledby="utility-modal-title">
+    <div class="pixel-modal utility-modal-box">
+      <header class="modal-header compact-header">
+        <h2 id="utility-modal-title">MENU</h2>
+        <button class="modal-close" id="btn-close-utility-modal" aria-label="Tutup menu">X</button>
+      </header>
+      <div class="modal-body" id="utility-modal-body"></div>
+    </div>
+  </div>
+
+  <script src="profile-data.js?v=20261130"></script>
+  <script src="js/audio.js?v=20261130"></script>
+  <script src="js/music.js?v=20261130"></script>
+  <script src="js/sprites.js?v=20261130"></script>
+  <script src="js/world.js?v=20261130"></script>
+  <script src="js/ui.js?v=20261130"></script>
+  <script src="js/main.js?v=20261130"></script>
+</body>
+</html>
